@@ -14,6 +14,8 @@ import Reportefactura from "./components/reporte/reportefactura.jsx";
 import Reporteservicio from "./components/reporte/reporteservicio.jsx";
 import Tickets from "./components/tickets/tickets.jsx";
 import Servicios from "./components/servicios/servicios.jsx";
+import Inventario from "./components/inventario/Inventario.jsx";
+
 function App() {
     return (
         <BrowserRouter>
@@ -34,6 +36,8 @@ function App() {
                     <Route path="reporteservicio" element={<Reporteservicio />} />
                     <Route path="homepersonas" element={<Homepersonas />} />
                     <Route path="tickets" element={<Tickets />} />
+                    <Route path="servicios" element={<Servicios />} />
+                    <Route path="inventario" element={<Inventario />} />
                 </Route>
             </Routes>
         </BrowserRouter>

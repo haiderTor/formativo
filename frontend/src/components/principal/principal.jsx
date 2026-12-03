@@ -229,6 +229,23 @@ export default function Navegacion() {
                   <span className="ms-3 font-[Manrope]">Tickets</span>
                 </NavLink>
               </li>
+
+              {/* Inventario */}
+              <li>
+                <NavLink
+                  to="/app/inventario"
+                  className={({ isActive }) =>
+                    isActive
+                      ? "flex items-center px-2 py-1.5 rounded-md bg-linear-to-r from-gray-900/70 to-orange-700/70 text-white backdrop-blur-md transition"
+                      : "flex items-center px-2 py-1.5 rounded-md hover:bg-linear-to-r hover:from-gray-900/50 hover:to-orange-700/50 hover:opacity-90 transition text-gray-300 backdrop-blur-sm"
+                  }
+                >
+                  <svg className="w-5 h-5 shrink-0" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12h6m-6 4h6M5 8h14a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Zm3-4h8v4H8V4Z" />
+                  </svg>
+                  <span className="ms-3 font-[Manrope]">Inventario</span>
+                </NavLink>
+              </li>
             </ul>
 
             {/* --- BOTÓN DE AJUSTES EN LA PARTE INFERIOR --- */}

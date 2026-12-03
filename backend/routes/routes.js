@@ -480,6 +480,113 @@ router.get('/api/listaservicios', async (req, res) => {
     }
 });
 
+//INVENTARIO
+
+
+// traer todos los productos y repuestos del inventario
+router.get('/api/inventario', async (req, res) => {
+    try {
+        const result = await pool.query(
+            'SELECT * FROM inventario ORDER BY nombre ASC'
+        );
+        res.json(result.rows);
+    } catch (error) {
+        console.error('Error fetching inventario:', error);
+        res.status(500).json({ success: false, error: 'Internal Server Error' });
+    }
+});
+
+// registrar un nuevo producto o repuesto en el inventario
+router.post('/api/inventario', async (req, res) => {
+    const { codigo, nombre, categoria, descripcion, stock_actual, stock_minimo, valor_unitario } = req.body;
+    try {
+        const result = await pool.query(
+            `INSERT INTO inventario (codigo, nombre, categoria, descripcion, stock_actual, stock_minimo, valor_unitario, updated_at) 
+             VALUES ($1, $2, $3, $4, $5, $6, $7, NOW()) RETURNING *`,
+            [
+                codigo || null,
+                nombre,
+                categoria || 'Repuestos',
+                descripcion || '',
+                Number(stock_actual ?? 0),
+                Number(stock_minimo ?? 5),
+                Number(valor_unitario ?? 0)
+            ]
+        );
+        res.status(201).json(result.rows[0]);
+        console.log('Producto registrado correctamente:', result.rows[0]);
+    } catch (error) {
+        console.error('Error inserting producto:', error);
+        res.status(500).json({ success: false, error: 'Internal Server Error' });
+    }
+});
+
+// actualizar los datos o existencias de un producto
+router.put('/api/inventario/:id', async (req, res) => {
+    const { id } = req.params;
+    const { codigo, nombre, categoria, descripcion, stock_actual, stock_minimo, valor_unitario } = req.body;
+    try {
+        const result = await pool.query(
+            `UPDATE inventario SET 
+                codigo=$1, 
+                nombre=$2, 
+                categoria=$3, 
+                descripcion=$4, 
+                stock_actual=$5, 
+                stock_minimo=$6, 
+                valor_unitario=$7,
+                updated_at=NOW()
+               WHERE producto_id=$8 RETURNING *`,
+            [
+                codigo || null,
+                nombre,
+                categoria || 'Repuestos',
+                descripcion || '',
+                Number(stock_actual ?? 0),
+                Number(stock_minimo ?? 5),
+                Number(valor_unitario ?? 0),
+                id
+            ]
+        );
+
+        if (result.rows.length === 0) {
+            return res.status(404).json({ success: false, message: 'Producto no encontrado' });
+        }
+
+        res.json(result.rows[0]);
+    } catch (error) {
+        console.error('Error updating producto:', error);
+        res.status(500).json({ success: false, error: 'Internal Server Error' });
+    }
+});
+
+// eliminar un producto del inventario
+router.delete('/api/inventario/:id', async (req, res) => {
+    const { id } = req.params;
+    try {
+        await pool.query('DELETE FROM inventario WHERE producto_id=$1', [id]);
+        res.json({ success: true, message: 'Producto eliminado correctamente' });
+    } catch (error) {
+        console.error('Error deleting producto:', error);
+        res.status(500).json({ success: false, error: 'Internal Server Error' });
+    }
+});
+
+// traer lista desplegable de repuestos con stock disponible (útil para tickets o facturas)
+router.get('/api/listainventario', async (req, res) => {
+    try {
+        const result = await pool.query(
+            'SELECT producto_id, codigo, nombre, stock_actual, valor_unitario FROM inventario WHERE stock_actual > 0 ORDER BY nombre ASC'
+        );
+        res.json(result.rows);
+    } catch (error) {
+        console.error('Error al obtener lista de inventario:', error);
+        res.status(500).json({ success: false, error: 'Internal Server Error' });
+    }
+});
+
+
+
 
 //TICKETS
 

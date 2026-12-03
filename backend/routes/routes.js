@@ -234,7 +234,7 @@ router.delete('/api/equipo/:id', async (req, res) => {
 });
 
 
-//PERSONAS 
+//PERSONA 
 
 
 // pedir todos los clientes de la base de datos

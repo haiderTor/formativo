@@ -154,8 +154,8 @@ export default function LandingPage() {
       <header className="sticky top-0 z-30 border-b border-white/10 bg-black/80 backdrop-blur-md">
         <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
           <a href="#inicio" className="flex items-center gap-2.5 font-semibold text-lg tracking-tight">
-            <span className="h-5 w-5 rounded-full bg-gradient-to-tr from-orange-500 via-pink-500 to-cyan-400 inline-block" />
-            <span>TuMarca</span>
+            <span className="h-5 w-5 rounded-full bg-linear-to-tr from-orange-500 via-pink-500 to-cyan-400 inline-block" />
+            <span>Centraly</span>
           </a>
 
           <nav className="hidden md:flex items-center gap-7 text-sm text-zinc-400">
@@ -202,7 +202,7 @@ export default function LandingPage() {
           <h1 className="text-4xl sm:text-6xl font-bold tracking-tight leading-[1.1] max-w-4xl">
             Gestiona tu cuenta y{" "}
             <span className="underline decoration-zinc-500 underline-offset-8">
-              tus servicios
+              tus negocio
             </span>{" "}
             <span className="text-zinc-400">desde</span>{" "}
             <span className="underline decoration-orange-500 underline-offset-8">
@@ -219,7 +219,7 @@ export default function LandingPage() {
             <button
               type="button"
               onClick={openLogin}
-              className="px-6 py-3 rounded-lg bg-white text-black font-medium text-sm hover:bg-zinc-200 transition cursor-pointer"
+              className="px-6 py-3 rounded-lg bg-orange-500 text-white font-medium text-sm hover:bg-orange-600 transition cursor-pointer"
             >
               Iniciar sesión
             </button>
@@ -291,11 +291,11 @@ export default function LandingPage() {
               <div className="space-y-4 text-sm">
                 <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-4">
                   <span className="text-zinc-400 block">Correo electrónico</span>
-                  <span className="font-medium text-white">soporte@tumarca.com</span>
+                  <span className="font-medium text-white">soporte@centraly.com</span>
                 </div>
                 <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-4">
-                  <span className="text-zinc-400 block">Horario de atención</span>
-                  <span className="font-medium text-white">Lunes a viernes · 8:00 AM – 6:00 PM</span>
+                  <span className="text-zinc-400 block">Soporte personalizado </span>
+                  <span className="font-medium text-white">www.CentralySupport.com</span>
                 </div>
                 <div className="rounded-xl border border-zinc-800 bg-zinc-900/50 p-4">
                   <span className="text-zinc-400 block">Ubicación</span>
@@ -373,7 +373,7 @@ export default function LandingPage() {
       </main>
 
       <footer className="border-t border-white/10 py-6 text-center text-xs text-zinc-500">
-        © {new Date().getFullYear()} TuMarca. Todos los derechos reservados.
+        © {new Date().getFullYear()} Centraly. Todos los derechos reservados.
       </footer>
 
       {/* 🔹 MODAL DE LOGIN */}

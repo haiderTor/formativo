@@ -562,7 +562,8 @@ router.put('/api/inventario/:id', async (req, res) => {
     }
 });
 
-// eliminar un producto del inventario
+// eliminar un producto del inventarioo
+
 router.delete('/api/inventario/:id', async (req, res) => {
     const { id } = req.params;
     try {

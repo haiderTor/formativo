@@ -1,5 +1,7 @@
 import express from "express";
 import { pool } from "../server.js"; // conexión exportada desde server.js
+
+//Importar bcrypt y jwt para el manejo de contraseñas y tokens
 import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 import { verifyToken } from "../middleware/auth.js";
